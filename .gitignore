@@ -1,0 +1,36 @@
+# Local deployment config, secrets and signing keys
+/deploy-server.json
+.env
+*.env
+*.pem
+*.key
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.idsig
+
+# Runtime databases and backups
+/data/
+/server/data/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.sqlite3
+
+# Build products and local dependency cache
+/build/
+/dist/
+/android/build/
+/android/third_party/
+/android/app/src/main/assets/kws/
+/server/build/
+/.tools/
+
+# Editor and operating system files
+**/__pycache__/
+*.pyc
+.DS_Store

@@ -1,0 +1,35 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}html,body{margin:0;padding:0;background:transparent}body{color:var(--foreground);font-family:var(--font-sans,system-ui)}
+.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 12px}.toolbar p{font-size:13px;color:var(--muted-foreground);margin:0 0 0 auto}
+button{appearance:none;border:1px solid var(--border);border-radius:var(--radius,10px);background:var(--card);color:var(--foreground);padding:8px 16px;cursor:pointer;font:inherit;font-size:14px;transition:transform .14s,background .14s}
+button:active{transform:scale(.96)}button[aria-pressed=true]{background:var(--secondary);border-color:var(--primary);font-weight:650}button:focus-visible{outline:2px solid var(--ring);outline-offset:3px}
+.artwork{width:100%;overflow:hidden;border-radius:var(--radius,14px)}.pose{display:none;width:100%;height:auto}.pose.active{display:block}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.actions button{flex:1;min-width:68px;padding:9px 6px}.note{font-size:12px;line-height:1.5;color:var(--muted-foreground);margin:12px 0 0}
+@media(max-width:460px){.toolbar p{width:100%;margin:0}.toolbar button{padding:8px 14px}.actions{gap:5px}.actions button{font-size:12px;min-width:50px}}
+</style>
+<div class="toolbar" role="group" aria-label="选择小伙伴">
+<button data-kind="cat" aria-pressed="true">小橘</button><button data-kind="dog" aria-pressed="false">豆包</button><button data-kind="bunny" aria-pressed="false">棉棉</button><p>二维 Q 版 · 动作预览</p></div>
+<div class="artwork"><img class="pose active" data-pet="cat" data-mood="idle" src="./pet-preview/cat-idle.gif" alt="小橘的待机动作预览" width="720" height="350">
+<img class="pose" data-pet="cat" data-mood="pet" src="./pet-preview/cat-pet.gif" alt="小橘的摸头动作预览" width="720" height="350">
+<img class="pose" data-pet="cat" data-mood="feed" src="./pet-preview/cat-feed.gif" alt="小橘的进食动作预览" width="720" height="350">
+<img class="pose" data-pet="cat" data-mood="play" src="./pet-preview/cat-play.gif" alt="小橘的玩耍动作预览" width="720" height="350">
+<img class="pose" data-pet="cat" data-mood="sleep" src="./pet-preview/cat-sleep.gif" alt="小橘的睡觉动作预览" width="720" height="350">
+<img class="pose" data-pet="dog" data-mood="idle" src="./pet-preview/dog-idle.gif" alt="豆包的待机动作预览" width="720" height="350">
+<img class="pose" data-pet="dog" data-mood="pet" src="./pet-preview/dog-pet.gif" alt="豆包的摸头动作预览" width="720" height="350">
+<img class="pose" data-pet="dog" data-mood="feed" src="./pet-preview/dog-feed.gif" alt="豆包的进食动作预览" width="720" height="350">
+<img class="pose" data-pet="dog" data-mood="play" src="./pet-preview/dog-play.gif" alt="豆包的玩耍动作预览" width="720" height="350">
+<img class="pose" data-pet="dog" data-mood="sleep" src="./pet-preview/dog-sleep.gif" alt="豆包的睡觉动作预览" width="720" height="350">
+<img class="pose" data-pet="bunny" data-mood="idle" src="./pet-preview/bunny-idle.gif" alt="棉棉的待机动作预览" width="720" height="350">
+<img class="pose" data-pet="bunny" data-mood="pet" src="./pet-preview/bunny-pet.gif" alt="棉棉的摸头动作预览" width="720" height="350">
+<img class="pose" data-pet="bunny" data-mood="feed" src="./pet-preview/bunny-feed.gif" alt="棉棉的进食动作预览" width="720" height="350">
+<img class="pose" data-pet="bunny" data-mood="play" src="./pet-preview/bunny-play.gif" alt="棉棉的玩耍动作预览" width="720" height="350">
+<img class="pose" data-pet="bunny" data-mood="sleep" src="./pet-preview/bunny-sleep.gif" alt="棉棉的睡觉动作预览" width="720" height="350"></div>
+<div class="actions" role="group" aria-label="选择互动动作">
+<button data-action="idle" aria-pressed="true">待机</button><button data-action="pet" aria-pressed="false">摸摸头</button><button data-action="feed" aria-pressed="false">喂零食</button><button data-action="play" aria-pressed="false">逗它玩</button><button data-action="sleep" aria-pressed="false">打个盹</button></div>
+<p class="note">由 App 实际绘图代码生成，点伙伴和动作可切换。此处为本地动画预览，设备显示以安装后的效果为准。</p>
+<script>
+let pet='cat',mood='idle';
+function show(){document.querySelectorAll('.pose').forEach(el=>el.classList.toggle('active',el.dataset.pet===pet&&el.dataset.mood===mood));document.querySelectorAll('[data-kind]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.kind===pet));document.querySelectorAll('[data-action]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.action===mood));}
+document.querySelectorAll('[data-kind]').forEach(el=>el.addEventListener('click',()=>{pet=el.dataset.kind;show()}));document.querySelectorAll('[data-action]').forEach(el=>el.addEventListener('click',()=>{mood=el.dataset.action;show()}));
+</script></html>

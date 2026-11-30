@@ -1,0 +1,40 @@
+services:
+  studyhub:
+    build: .
+    container_name: lx04-studyhub
+    restart: unless-stopped
+    command: ["supervise"]
+    ports:
+      - "${STUDYHUB_BIND_ADDR:-127.0.0.1}:8765:8765"
+    environment:
+      TZ: Asia/Shanghai
+      LISTEN_ADDR: ":8765"
+      DATA_DIR: /data
+      MUSIC_DIR: /data/music
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      DEVICE_TOKEN: ${DEVICE_TOKEN:?Set a random DEVICE_TOKEN in server/.env}
+      ADMIN_RECOVERY_EMAIL: ${ADMIN_RECOVERY_EMAIL:-}
+      SMTP_ADDR: ${SMTP_ADDR:-}
+      SMTP_FROM: ${SMTP_FROM:-}
+      SMTP_USERNAME: ${SMTP_USERNAME:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_TLS_MODE: ${SMTP_TLS_MODE:-implicit}
+      STUDYHUB_RELEASE_PUBLIC_KEY_PATH: ${STUDYHUB_RELEASE_PUBLIC_KEY_PATH:-}
+      STUDYHUB_RELEASE_PROXY_KEY_PATH: ${STUDYHUB_RELEASE_PROXY_KEY_PATH:-}
+      STUDYHUB_RELEASE_ORIGIN: ${STUDYHUB_RELEASE_ORIGIN:-}
+      VOICE_PROVIDER: ${VOICE_PROVIDER:-cascade}
+      VOICE_OPENAI_API_KEY: ${VOICE_OPENAI_API_KEY:-}
+      VOICE_OPENAI_MODEL: ${VOICE_OPENAI_MODEL:-gpt-realtime}
+      VOICE_OPENAI_VOICE: ${VOICE_OPENAI_VOICE:-marin}
+      VOICE_GEMINI_API_KEY: ${VOICE_GEMINI_API_KEY:-}
+      VOICE_GEMINI_MODEL: ${VOICE_GEMINI_MODEL:-}
+      VOICE_GEMINI_VOICE: ${VOICE_GEMINI_VOICE:-}
+      VOICE_MOSS_API_KEY: ${VOICE_MOSS_API_KEY:-}
+      VOICE_MOSS_MODEL: ${VOICE_MOSS_MODEL:-moss-live-1.0}
+      VOICE_MOSS_VOICE: ${VOICE_MOSS_VOICE:-}
+      # 也可留空，启动后直接在网页 /admin 中填写：
+      # DEEPSEEK_API_KEY: "sk-..."
+    volumes:
+      - ./data:/data
+      # 如果宿主机已有音乐文件夹，直接把对应路径挂到 /data/music：
+      # - /path/to/music:/data/music:ro

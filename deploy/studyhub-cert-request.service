@@ -1,0 +1,7 @@
+[Unit]
+Description=Run the existing StudyHub certificate renewal check
+
+[Service]
+Type=oneshot
+ExecStartPre=/usr/bin/rm -f /var/lib/studyhub-cert-agent/request
+ExecStart=/usr/bin/systemctl start --wait studyhub-ip-renew.service

@@ -1,0 +1,14 @@
+# LX04 StudyHub 自动 HTTPS 反向代理配置（Caddy）
+# 将 study.example.com 替换为你的域名（已解析到服务器公网 IP）
+# 也可使用零域名方案：<服务器IP>.sslip.io（文档示例 203.0.113.10.sslip.io，请使用实际公网 IP），Caddy 会自动申请 Let's Encrypt 免费证书！
+
+study.example.com {
+    encode gzip zstd
+
+    # 保持 WebSocket 长连接与真实客户端 IP 透传
+    reverse_proxy 127.0.0.1:8765 {
+        header_up X-Real-IP {remote_host}
+        header_up X-Forwarded-For {remote_host}
+        header_up X-Forwarded-Proto {scheme}
+    }
+}

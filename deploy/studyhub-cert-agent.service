@@ -1,0 +1,20 @@
+[Unit]
+Description=StudyHub certificate status and renewal queue
+After=network.target
+
+[Service]
+Type=simple
+User=studyhub-cert-agent
+Group=studyhub-cert-agent
+StateDirectory=studyhub-cert-agent
+StateDirectoryMode=0700
+LoadCredential=renew.key:/etc/studyhub-cert-agent/renew.key
+ExecStart=/usr/bin/python3 -I /opt/studyhub-cert-agent/agent.py
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

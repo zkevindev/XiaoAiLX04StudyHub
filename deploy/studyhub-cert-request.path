@@ -1,0 +1,8 @@
+[Unit]
+Description=Watch for a StudyHub certificate renewal request
+
+[Path]
+PathExists=/var/lib/studyhub-cert-agent/request
+
+[Install]
+WantedBy=multi-user.target
