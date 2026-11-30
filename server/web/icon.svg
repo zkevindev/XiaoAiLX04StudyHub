@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#4660BD"/>
+  <rect x="36" y="36" width="440" height="440" rx="84" fill="none" stroke="#EEF2FF" stroke-opacity="0.22" stroke-width="8"/>
+  <path d="M126 172c0-18 14-32 32-32h76c14 0 22 8 22 22v192c-16-12-36-18-62-18h-36c-18 0-32-14-32-32V172z" fill="#FFFFFF"/>
+  <path d="M386 172c0-18-14-32-32-32h-76c-14 0-22 8-22 22v192c16-12 36-18 62-18h36c18 0 32-14 32-32V172z" fill="#EEF2FF"/>
+  <path d="M256 96l14 30 33 4-24 23 6 33-29-16-29 16 6-33-24-23 33-4z" fill="#ABBFFF"/>
+  <text x="256" y="424" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,sans-serif" font-size="52" font-weight="700" fill="#FFFFFF" letter-spacing="4">LX04</text>
+</svg>

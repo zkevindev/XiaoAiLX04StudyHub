@@ -1,0 +1,647 @@
+{
+  "version": 1,
+  "coverage": "foundation_examples",
+  "notice": "分年级原创英语基础示例，非全册教材；低年级以亲子听说为主，不表示学校统一开设进度。",
+  "items": [
+    {
+      "id": "en-g0-01",
+      "school_grade": 0,
+      "semester": "all",
+      "word": "hello",
+      "meaning": "你好",
+      "example": "Hello, Mum!"
+    },
+    {
+      "id": "en-g0-02",
+      "school_grade": 0,
+      "semester": "all",
+      "word": "bye",
+      "meaning": "再见",
+      "example": "Bye, Dad!"
+    },
+    {
+      "id": "en-g0-03",
+      "school_grade": 0,
+      "semester": "all",
+      "word": "cat",
+      "meaning": "猫",
+      "example": "A cat."
+    },
+    {
+      "id": "en-g0-04",
+      "school_grade": 0,
+      "semester": "all",
+      "word": "dog",
+      "meaning": "狗",
+      "example": "A dog."
+    },
+    {
+      "id": "en-g0-05",
+      "school_grade": 0,
+      "semester": "all",
+      "word": "sun",
+      "meaning": "太阳",
+      "example": "The sun."
+    },
+    {
+      "id": "en-g0-06",
+      "school_grade": 0,
+      "semester": "all",
+      "word": "red",
+      "meaning": "红色",
+      "example": "A red ball."
+    },
+    {
+      "id": "en-g0-07",
+      "school_grade": 0,
+      "semester": "all",
+      "word": "blue",
+      "meaning": "蓝色",
+      "example": "A blue cup."
+    },
+    {
+      "id": "en-g0-08",
+      "school_grade": 0,
+      "semester": "all",
+      "word": "ball",
+      "meaning": "球",
+      "example": "A small ball."
+    },
+    {
+      "id": "en-g1-01",
+      "school_grade": 1,
+      "semester": "first",
+      "word": "hello",
+      "meaning": "你好",
+      "example": "Hello, I am Ann."
+    },
+    {
+      "id": "en-g1-02",
+      "school_grade": 1,
+      "semester": "first",
+      "word": "cat",
+      "meaning": "猫",
+      "example": "I see a cat."
+    },
+    {
+      "id": "en-g1-03",
+      "school_grade": 1,
+      "semester": "first",
+      "word": "dog",
+      "meaning": "狗",
+      "example": "I like my dog."
+    },
+    {
+      "id": "en-g1-04",
+      "school_grade": 1,
+      "semester": "first",
+      "word": "sun",
+      "meaning": "太阳",
+      "example": "The sun is up."
+    },
+    {
+      "id": "en-g1-05",
+      "school_grade": 1,
+      "semester": "second",
+      "word": "book",
+      "meaning": "书",
+      "example": "This is my book."
+    },
+    {
+      "id": "en-g1-06",
+      "school_grade": 1,
+      "semester": "second",
+      "word": "pen",
+      "meaning": "钢笔",
+      "example": "I have a pen."
+    },
+    {
+      "id": "en-g1-07",
+      "school_grade": 1,
+      "semester": "second",
+      "word": "red",
+      "meaning": "红色",
+      "example": "My bag is red."
+    },
+    {
+      "id": "en-g1-08",
+      "school_grade": 1,
+      "semester": "second",
+      "word": "apple",
+      "meaning": "苹果",
+      "example": "I like apples."
+    },
+    {
+      "id": "en-g2-01",
+      "school_grade": 2,
+      "semester": "first",
+      "word": "family",
+      "meaning": "家庭",
+      "example": "This is my family."
+    },
+    {
+      "id": "en-g2-02",
+      "school_grade": 2,
+      "semester": "first",
+      "word": "friend",
+      "meaning": "朋友",
+      "example": "Ben is my friend."
+    },
+    {
+      "id": "en-g2-03",
+      "school_grade": 2,
+      "semester": "first",
+      "word": "school",
+      "meaning": "学校",
+      "example": "I go to school."
+    },
+    {
+      "id": "en-g2-04",
+      "school_grade": 2,
+      "semester": "first",
+      "word": "happy",
+      "meaning": "高兴的",
+      "example": "I am happy today."
+    },
+    {
+      "id": "en-g2-05",
+      "school_grade": 2,
+      "semester": "second",
+      "word": "water",
+      "meaning": "水",
+      "example": "I drink water."
+    },
+    {
+      "id": "en-g2-06",
+      "school_grade": 2,
+      "semester": "second",
+      "word": "green",
+      "meaning": "绿色",
+      "example": "The leaf is green."
+    },
+    {
+      "id": "en-g2-07",
+      "school_grade": 2,
+      "semester": "second",
+      "word": "read",
+      "meaning": "阅读",
+      "example": "I read a book."
+    },
+    {
+      "id": "en-g2-08",
+      "school_grade": 2,
+      "semester": "second",
+      "word": "help",
+      "meaning": "帮助",
+      "example": "I can help you."
+    },
+    {
+      "id": "en-g3-01",
+      "school_grade": 3,
+      "semester": "first",
+      "word": "morning",
+      "meaning": "早晨",
+      "example": "Good morning, May."
+    },
+    {
+      "id": "en-g3-02",
+      "school_grade": 3,
+      "semester": "first",
+      "word": "teacher",
+      "meaning": "老师",
+      "example": "Our teacher is kind."
+    },
+    {
+      "id": "en-g3-03",
+      "school_grade": 3,
+      "semester": "first",
+      "word": "orange",
+      "meaning": "橙子；橙色",
+      "example": "I have an orange."
+    },
+    {
+      "id": "en-g3-04",
+      "school_grade": 3,
+      "semester": "first",
+      "word": "twelve",
+      "meaning": "十二",
+      "example": "I have twelve pencils."
+    },
+    {
+      "id": "en-g3-05",
+      "school_grade": 3,
+      "semester": "second",
+      "word": "mother",
+      "meaning": "母亲",
+      "example": "My mother likes tea."
+    },
+    {
+      "id": "en-g3-06",
+      "school_grade": 3,
+      "semester": "second",
+      "word": "father",
+      "meaning": "父亲",
+      "example": "My father can swim."
+    },
+    {
+      "id": "en-g3-07",
+      "school_grade": 3,
+      "semester": "second",
+      "word": "ruler",
+      "meaning": "尺子",
+      "example": "This ruler is long."
+    },
+    {
+      "id": "en-g3-08",
+      "school_grade": 3,
+      "semester": "second",
+      "word": "where",
+      "meaning": "在哪里",
+      "example": "Where is my bag?"
+    },
+    {
+      "id": "en-g4-01",
+      "school_grade": 4,
+      "semester": "first",
+      "word": "library",
+      "meaning": "图书馆",
+      "example": "The library is near our school."
+    },
+    {
+      "id": "en-g4-02",
+      "school_grade": 4,
+      "semester": "first",
+      "word": "weather",
+      "meaning": "天气",
+      "example": "How is the weather today?"
+    },
+    {
+      "id": "en-g4-03",
+      "school_grade": 4,
+      "semester": "first",
+      "word": "breakfast",
+      "meaning": "早餐",
+      "example": "I have bread for breakfast."
+    },
+    {
+      "id": "en-g4-04",
+      "school_grade": 4,
+      "semester": "first",
+      "word": "between",
+      "meaning": "在两者之间",
+      "example": "The ball is between the boxes."
+    },
+    {
+      "id": "en-g4-05",
+      "school_grade": 4,
+      "semester": "second",
+      "word": "usually",
+      "meaning": "通常",
+      "example": "I usually walk to school."
+    },
+    {
+      "id": "en-g4-06",
+      "school_grade": 4,
+      "semester": "second",
+      "word": "science",
+      "meaning": "科学",
+      "example": "We have science on Monday."
+    },
+    {
+      "id": "en-g4-07",
+      "school_grade": 4,
+      "semester": "second",
+      "word": "thirsty",
+      "meaning": "口渴的",
+      "example": "I am thirsty after running."
+    },
+    {
+      "id": "en-g4-08",
+      "school_grade": 4,
+      "semester": "second",
+      "word": "whose",
+      "meaning": "谁的",
+      "example": "Whose coat is this?"
+    },
+    {
+      "id": "en-g5-01",
+      "school_grade": 5,
+      "semester": "first",
+      "word": "healthy",
+      "meaning": "健康的",
+      "example": "Fruit can be part of a healthy diet."
+    },
+    {
+      "id": "en-g5-02",
+      "school_grade": 5,
+      "semester": "first",
+      "word": "practice",
+      "meaning": "练习",
+      "example": "I practice reading every day."
+    },
+    {
+      "id": "en-g5-03",
+      "school_grade": 5,
+      "semester": "first",
+      "word": "careful",
+      "meaning": "小心的；仔细的",
+      "example": "Be careful when you cross the road."
+    },
+    {
+      "id": "en-g5-04",
+      "school_grade": 5,
+      "semester": "first",
+      "word": "yesterday",
+      "meaning": "昨天",
+      "example": "We visited the park yesterday."
+    },
+    {
+      "id": "en-g5-05",
+      "school_grade": 5,
+      "semester": "second",
+      "word": "because",
+      "meaning": "因为",
+      "example": "I stayed home because it rained."
+    },
+    {
+      "id": "en-g5-06",
+      "school_grade": 5,
+      "semester": "second",
+      "word": "museum",
+      "meaning": "博物馆",
+      "example": "We went to a museum on Sunday."
+    },
+    {
+      "id": "en-g5-07",
+      "school_grade": 5,
+      "semester": "second",
+      "word": "invite",
+      "meaning": "邀请",
+      "example": "I will invite my friend to the party."
+    },
+    {
+      "id": "en-g5-08",
+      "school_grade": 5,
+      "semester": "second",
+      "word": "better",
+      "meaning": "更好的",
+      "example": "This plan is better for our group."
+    },
+    {
+      "id": "en-g6-01",
+      "school_grade": 6,
+      "semester": "first",
+      "word": "environment",
+      "meaning": "环境",
+      "example": "We can help protect the environment."
+    },
+    {
+      "id": "en-g6-02",
+      "school_grade": 6,
+      "semester": "first",
+      "word": "experience",
+      "meaning": "经历；经验",
+      "example": "The trip was a new experience."
+    },
+    {
+      "id": "en-g6-03",
+      "school_grade": 6,
+      "semester": "first",
+      "word": "compare",
+      "meaning": "比较",
+      "example": "Compare the two pictures."
+    },
+    {
+      "id": "en-g6-04",
+      "school_grade": 6,
+      "semester": "first",
+      "word": "decide",
+      "meaning": "决定",
+      "example": "We decided to take the bus."
+    },
+    {
+      "id": "en-g6-05",
+      "school_grade": 6,
+      "semester": "second",
+      "word": "prepare",
+      "meaning": "准备",
+      "example": "Please prepare for the class."
+    },
+    {
+      "id": "en-g6-06",
+      "school_grade": 6,
+      "semester": "second",
+      "word": "although",
+      "meaning": "虽然",
+      "example": "Although it rained, we enjoyed the trip."
+    },
+    {
+      "id": "en-g6-07",
+      "school_grade": 6,
+      "semester": "second",
+      "word": "future",
+      "meaning": "未来",
+      "example": "What will schools be like in the future?"
+    },
+    {
+      "id": "en-g6-08",
+      "school_grade": 6,
+      "semester": "second",
+      "word": "suggestion",
+      "meaning": "建议",
+      "example": "Thank you for your useful suggestion."
+    },
+    {
+      "id": "en-g7-01",
+      "school_grade": 7,
+      "semester": "first",
+      "word": "introduce",
+      "meaning": "介绍",
+      "example": "Please introduce yourself to the group."
+    },
+    {
+      "id": "en-g7-02",
+      "school_grade": 7,
+      "semester": "first",
+      "word": "describe",
+      "meaning": "描述",
+      "example": "Can you describe your new classroom?"
+    },
+    {
+      "id": "en-g7-03",
+      "school_grade": 7,
+      "semester": "first",
+      "word": "different",
+      "meaning": "不同的",
+      "example": "The two answers are different."
+    },
+    {
+      "id": "en-g7-04",
+      "school_grade": 7,
+      "semester": "first",
+      "word": "interest",
+      "meaning": "兴趣",
+      "example": "My interest in music is growing."
+    },
+    {
+      "id": "en-g7-05",
+      "school_grade": 7,
+      "semester": "second",
+      "word": "regularly",
+      "meaning": "有规律地；经常",
+      "example": "She exercises regularly."
+    },
+    {
+      "id": "en-g7-06",
+      "school_grade": 7,
+      "semester": "second",
+      "word": "advice",
+      "meaning": "建议（不可数名词）",
+      "example": "Could you give me some advice?"
+    },
+    {
+      "id": "en-g7-07",
+      "school_grade": 7,
+      "semester": "second",
+      "word": "remember",
+      "meaning": "记得",
+      "example": "Remember to bring your notebook."
+    },
+    {
+      "id": "en-g7-08",
+      "school_grade": 7,
+      "semester": "second",
+      "word": "through",
+      "meaning": "穿过",
+      "example": "We walked through the forest."
+    },
+    {
+      "id": "en-g8-01",
+      "school_grade": 8,
+      "semester": "first",
+      "word": "achieve",
+      "meaning": "实现；达到",
+      "example": "She worked hard to achieve her goal."
+    },
+    {
+      "id": "en-g8-02",
+      "school_grade": 8,
+      "semester": "first",
+      "word": "responsible",
+      "meaning": "负责的",
+      "example": "We are responsible for our own work."
+    },
+    {
+      "id": "en-g8-03",
+      "school_grade": 8,
+      "semester": "first",
+      "word": "pollution",
+      "meaning": "污染",
+      "example": "Less traffic can reduce air pollution."
+    },
+    {
+      "id": "en-g8-04",
+      "school_grade": 8,
+      "semester": "first",
+      "word": "confidence",
+      "meaning": "信心",
+      "example": "Practice helped him build confidence."
+    },
+    {
+      "id": "en-g8-05",
+      "school_grade": 8,
+      "semester": "second",
+      "word": "consider",
+      "meaning": "考虑",
+      "example": "Consider both sides before you decide."
+    },
+    {
+      "id": "en-g8-06",
+      "school_grade": 8,
+      "semester": "second",
+      "word": "recently",
+      "meaning": "最近",
+      "example": "I have recently read a book about space."
+    },
+    {
+      "id": "en-g8-07",
+      "school_grade": 8,
+      "semester": "second",
+      "word": "unless",
+      "meaning": "除非",
+      "example": "You will miss the bus unless you leave now."
+    },
+    {
+      "id": "en-g8-08",
+      "school_grade": 8,
+      "semester": "second",
+      "word": "advantage",
+      "meaning": "优势",
+      "example": "Each method has its own advantage."
+    },
+    {
+      "id": "en-g9-01",
+      "school_grade": 9,
+      "semester": "first",
+      "word": "evidence",
+      "meaning": "证据",
+      "example": "The report provides evidence for the claim."
+    },
+    {
+      "id": "en-g9-02",
+      "school_grade": 9,
+      "semester": "first",
+      "word": "perspective",
+      "meaning": "视角",
+      "example": "Try to see the issue from another perspective."
+    },
+    {
+      "id": "en-g9-03",
+      "school_grade": 9,
+      "semester": "first",
+      "word": "evaluate",
+      "meaning": "评价；评估",
+      "example": "We need to evaluate the result carefully."
+    },
+    {
+      "id": "en-g9-04",
+      "school_grade": 9,
+      "semester": "first",
+      "word": "independent",
+      "meaning": "独立的",
+      "example": "She is becoming an independent learner."
+    },
+    {
+      "id": "en-g9-05",
+      "school_grade": 9,
+      "semester": "second",
+      "word": "consequence",
+      "meaning": "结果；后果",
+      "example": "Every choice may have a consequence."
+    },
+    {
+      "id": "en-g9-06",
+      "school_grade": 9,
+      "semester": "second",
+      "word": "reliable",
+      "meaning": "可靠的",
+      "example": "Check whether the source is reliable."
+    },
+    {
+      "id": "en-g9-07",
+      "school_grade": 9,
+      "semester": "second",
+      "word": "nevertheless",
+      "meaning": "尽管如此",
+      "example": "It was difficult; nevertheless, we continued."
+    },
+    {
+      "id": "en-g9-08",
+      "school_grade": 9,
+      "semester": "second",
+      "word": "significant",
+      "meaning": "重要的；显著的",
+      "example": "The new evidence made a significant difference."
+    }
+  ]
+}

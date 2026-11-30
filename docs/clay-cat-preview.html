@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>黏土小橘动作预览</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      color: #492e23;
+      background: #f7ede0;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: clamp(14px, 5vw, 54px); }
+    main {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: clamp(14px, 4vw, 32px);
+      border: 1px solid #e7d6c3;
+      border-radius: 28px;
+      background: #fffaf2;
+      box-shadow: 0 16px 40px #64401a12;
+    }
+    header { display: flex; align-items: end; justify-content: space-between; gap: 12px; }
+    h1 { margin: 0; font-size: clamp(24px, 4.5vw, 38px); letter-spacing: .04em; }
+    .status {
+      max-width: 55%;
+      margin: 0;
+      padding: 6px 13px;
+      border-radius: 100px;
+      background: #e8ecd8;
+      color: #425034;
+      font-size: 14px;
+    }
+    .stage {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 100%;
+      min-width: 0;
+      min-height: 185px;
+      aspect-ratio: 2 / 1;
+      margin: 17px 0 14px;
+      background: radial-gradient(ellipse at 50% 32%, #fff4de 0%, #f8e1c2 75%);
+      border: 1px solid #eed7b9;
+      border-radius: 18px;
+      overflow: hidden;
+    }
+    .stage::before {
+      position: absolute;
+      content: "";
+      width: 40%;
+      height: 9%;
+      left: 30%;
+      top: 76%;
+      border-radius: 50%;
+      background: #89502d26;
+      filter: blur(7px);
+    }
+    button { color: inherit; font: inherit; cursor: pointer; }
+    button:focus-visible { outline: 2px solid #965127; outline-offset: 3px; }
+    .character {
+      position: relative;
+      width: min(60%, 315px);
+      padding: 0;
+      border: 0;
+      border-radius: 12px;
+      background: transparent;
+    }
+    canvas { display: block; width: 100%; height: auto; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .actions button {
+      flex: 1 0 68px;
+      min-height: 44px;
+      padding: 7px;
+      border: 1px solid #e9d7c6;
+      border-radius: 10px;
+      background: #fffaf4;
+      font-size: 15px;
+      white-space: nowrap;
+    }
+    .actions button:hover { background: #faecd9; }
+    .actions button[aria-pressed="true"] {
+      border-color: #bc744b;
+      background: #f5d5b9;
+      font-weight: 650;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>黏土小橘</h1>
+      <p class="status" id="status" role="status">待机</p>
+    </header>
+    <div class="stage">
+      <button class="character" type="button" id="character" aria-label="摸摸小橘">
+        <canvas id="pet" width="192" height="192"></canvas>
+      </button>
+    </div>
+    <div class="actions" role="group" aria-label="小橘动作">
+      <button type="button" data-action="idle" aria-pressed="true">待机</button>
+      <button type="button" data-action="pet" aria-pressed="false">摸摸头</button>
+      <button type="button" data-action="feed" aria-pressed="false">喂小鱼干</button>
+      <button type="button" data-action="play" aria-pressed="false">逗它玩</button>
+      <button type="button" data-action="sleep" aria-pressed="false">睡觉</button>
+    </div>
+  </main>
+  <script>
+    const clips = {
+      idle: { frames: 24, fps: 14, loop: true },
+      pet: { frames: 20, fps: 15, loop: false },
+      feed: { frames: 22, fps: 16, loop: false },
+      play: { frames: 22, fps: 16, loop: false },
+      sleep: { frames: 18, fps: 10, loop: true },
+    };
+    const framesPerRow = 6;
+    const frameSize = 192;
+    const canvas = document.getElementById("pet");
+    const context = canvas.getContext("2d");
+    const status = document.getElementById("status");
+    const actions = [...document.querySelectorAll("[data-action]")];
+    let selection = 0;
+    let animation = 0;
+
+    const sheets = Object.fromEntries(Object.keys(clips).map(name => {
+      const image = new Image();
+      image.src = "clay-cat-preview/" + name + ".webp";
+      return [name, image.decode().then(() => image, () => null)];
+    }));
+
+    async function show(name) {
+      const current = ++selection;
+      cancelAnimationFrame(animation);
+      const clip = clips[name];
+      const sheet = await sheets[name];
+      if (current !== selection) return;
+      if (!sheet) {
+        status.textContent = "动作素材加载失败";
+        return;
+      }
+      for (const action of actions) {
+        const selected = action.dataset.action === name;
+        action.setAttribute("aria-pressed", selected);
+        if (selected) status.textContent = action.textContent;
+      }
+
+      const start = performance.now();
+      let lastFrame = -1;
+      function draw(now) {
+        const elapsedFrames = Math.floor((now - start) * clip.fps / 1000);
+        if (!clip.loop && elapsedFrames >= clip.frames) {
+          show("idle");
+          return;
+        }
+        const frame = elapsedFrames % clip.frames;
+        if (frame !== lastFrame) {
+          const x = (frame % framesPerRow) * frameSize;
+          const y = Math.floor(frame / framesPerRow) * frameSize;
+          context.clearRect(0, 0, frameSize, frameSize);
+          context.drawImage(sheet, x, y, frameSize, frameSize, 0, 0, frameSize, frameSize);
+          lastFrame = frame;
+        }
+        animation = requestAnimationFrame(draw);
+      }
+      draw(start);
+    }
+
+    for (const action of actions) {
+      action.addEventListener("click", () => show(action.dataset.action));
+    }
+    document.getElementById("character").addEventListener("click", () => show("pet"));
+    show("idle");
+  </script>
+</body>
+</html>

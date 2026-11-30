@@ -1,0 +1,12 @@
+.env
+*.env
+data/
+build/
+.git
+**/*.env
+**/*.pem
+**/*.key
+**/*.keystore
+**/*.db
+**/*.db-wal
+**/*.db-shm

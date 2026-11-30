@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LX04 Study Desk Prototype (800×480)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", sans-serif);
+    color: var(--foreground, #1a1918);
+  }
+  .wrap { width: 100%; max-width: 712px; margin: 0 auto; }
+
+  .ctrl-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .seg {
+    display: inline-flex;
+    background: var(--secondary, #27272a);
+    border: 1px solid var(--border, #3f3f46);
+    border-radius: 8px;
+    padding: 2px;
+    gap: 2px;
+  }
+  .seg button {
+    border: 0;
+    background: transparent;
+    color: var(--muted-foreground, #a1a1aa);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 5px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background .15s, color .15s;
+  }
+  .seg button.active {
+    background: var(--primary, #fafafa);
+    color: var(--primary-foreground, #18181b);
+  }
+  .spec-note {
+    font-size: 11px;
+    color: var(--muted-foreground, #a1a1aa);
+    font-family: var(--font-mono, ui-monospace, monospace);
+    letter-spacing: 0.02em;
+  }
+
+  .bezel {
+    width: 100%;
+    aspect-ratio: 800 / 480;
+    background: #1B1B1D;
+    border-radius: 18px;
+    padding: 13px;
+    box-shadow: 0 14px 36px rgba(0,0,0,0.34), inset 0 1px 0 rgba(255,255,255,0.09);
+    border: 1px solid rgba(255,255,255,0.07);
+  }
+
+  .screen {
+    --paper: #F5F1E8;
+    --paper-card: #FCF9F2;
+    --ink: #1A1918;
+    --ink-2: #6E6A63;
+    --rule: #D8D2C5;
+    --accent: #D1492B;
+    --guide: #E3B5A8;
+    width: 100%;
+    height: 100%;
+    border-radius: 8px;
+    background: var(--paper);
+    color: var(--ink);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+  }
+  .screen.junior {
+    --paper: #F4F5F2;
+    --paper-card: #FAFAF8;
+    --ink: #181B20;
+    --ink-2: #636B75;
+    --rule: #D4D8D2;
+    --accent: #214F8A;
+    --guide: #BCCBDE;
+  }
+
+  .topbar {
+    height: 34px;
+    padding: 0 18px;
+    border-bottom: 1px solid var(--rule);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--ink-2);
+    flex-shrink: 0;
+  }
+  .tb-left, .tb-right { display: flex; align-items: center; gap: 12px; }
+  .dot-live {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent);
+    display: inline-block;
+    margin-right: 5px;
+    vertical-align: middle;
+  }
+  .tb-grade { color: var(--ink); font-weight: 600; }
+  .tb-action { cursor: pointer; color: var(--ink-2); background: none; border: 0; font-size: 11px; display: inline-flex; align-items: center; gap: 4px; }
+
+  /* HOME */
+  .home { flex: 1; display: flex; overflow: hidden; }
+  .home-left {
+    width: 42%;
+    border-right: 1px solid var(--rule);
+    padding: 20px 20px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .clock-big {
+    font-size: 60px;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 0.95;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+  }
+  .clock-date { margin-top: 8px; font-size: 13px; color: var(--ink-2); letter-spacing: 0.04em; }
+
+  .progress-block {
+    padding: 11px 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    cursor: pointer;
+  }
+  .prog-head { display: flex; justify-content: space-between; font-size: 11px; color: var(--ink-2); margin-bottom: 7px; }
+  .prog-head strong { color: var(--ink); font-weight: 700; }
+  .prog-dots { display: flex; gap: 7px; align-items: center; }
+  .pdot { flex: 1; height: 6px; border-radius: 2px; background: var(--rule); }
+  .pdot.done { background: var(--ink); }
+  .pdot.now { background: var(--accent); }
+
+  .mic-trigger {
+    width: 100%;
+    height: 44px;
+    border-radius: 6px;
+    border: 1.5px solid var(--accent);
+    background: var(--accent);
+    color: #FCF9F2;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .home-right { flex: 1; display: flex; flex-direction: column; }
+  .dir-row {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    gap: 14px;
+    border-bottom: 1px solid var(--rule);
+    cursor: pointer;
+    background: transparent;
+    text-align: left;
+    border-left: 0; border-right: 0; border-top: 0;
+    width: 100%;
+    color: var(--ink);
+    transition: background .12s;
+  }
+  .dir-row:last-child { border-bottom: 0; }
+  .dir-row:hover { background: var(--paper-card); }
+  .dir-num { font-family: var(--font-mono, ui-monospace, monospace); font-size: 11px; color: var(--ink-2); width: 18px; }
+  .dir-icon { width: 20px; height: 20px; color: var(--ink); flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+  .dir-info { flex: 1; }
+  .dir-title { font-size: 15px; font-weight: 700; }
+  .dir-sub { font-size: 11px; color: var(--ink-2); margin-top: 1px; }
+  .dir-meta { font-family: var(--font-mono, ui-monospace, monospace); font-size: 11px; color: var(--ink-2); }
+  .dir-meta.highlight { color: var(--accent); font-weight: 700; }
+  .dir-arrow { color: var(--ink-2); font-size: 13px; margin-left: 2px; }
+
+  /* SUBVIEWS */
+  .sub { flex: 1; display: none; flex-direction: column; overflow: hidden; }
+  .sub.active { display: flex; }
+  .sub-head {
+    height: 42px;
+    padding: 0 18px;
+    border-bottom: 1px solid var(--rule);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+  .back-btn {
+    border: 1px solid var(--rule);
+    background: var(--paper-card);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  .sub-name { font-size: 14px; font-weight: 700; letter-spacing: 0.03em; }
+  .sub-meta { font-family: var(--font-mono, monospace); font-size: 11px; color: var(--ink-2); }
+  .sub-body { flex: 1; padding: 14px 22px 16px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
+
+  .btn-bar { display: flex; gap: 10px; padding-top: 10px; border-top: 1px solid var(--rule); }
+  .hw-btn {
+    flex: 1; height: 38px; border-radius: 5px;
+    border: 1px solid var(--rule); background: var(--paper-card); color: var(--ink);
+    font-size: 12px; font-weight: 600; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .hw-btn.primary { background: var(--accent); border-color: var(--accent); color: #FCF9F2; }
+  .hw-btn.dark { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+
+  /* TODO & Homework Sheet */
+  .todo-list { flex: 1; display: flex; flex-direction: column; overflow-y: auto; }
+  .todo-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 4px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .todo-item:last-child { border-bottom: 0; }
+  .chk {
+    width: 20px; height: 20px;
+    border: 1.5px solid var(--ink);
+    border-radius: 3px;
+    background: var(--paper-card);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--paper);
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .todo-item.done .chk { background: var(--ink); border-color: var(--ink); }
+  .todo-text { flex: 1; }
+  .todo-title { font-size: 14px; font-weight: 600; color: var(--ink); }
+  .todo-item.done .todo-title { text-decoration: line-through; color: var(--ink-2); font-weight: 400; }
+  .todo-sub { font-size: 11px; color: var(--ink-2); margin-top: 2px; }
+  .go-link {
+    border: 1px solid var(--rule);
+    background: var(--paper-card);
+    color: var(--ink);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .go-link.accent { border-color: var(--accent); color: var(--accent); }
+  .todo-item.done .go-link { opacity: 0.45; }
+
+  /* Chinese Tianzige */
+  .tz-row { display: flex; justify-content: center; gap: 16px; }
+  .tz-col { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .tz-py { font-size: 14px; font-weight: 600; color: var(--accent); min-height: 18px; }
+  .tz-box {
+    width: 80px; height: 80px;
+    border: 1.5px solid var(--accent); background: var(--paper-card);
+    position: relative; display: flex; align-items: center; justify-content: center;
+    font-size: 48px; font-weight: 600; color: var(--ink);
+    font-family: "Kaiti SC", "STKaiti", "Songti SC", serif;
+  }
+  .tz-box::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; border-left: 1px dashed var(--guide); }
+  .tz-box::after { content: ""; position: absolute; top: 50%; left: 0; right: 0; border-top: 1px dashed var(--guide); }
+  .tz-box span { position: relative; z-index: 1; }
+  .tz-box.masked span { opacity: 0; }
+
+  /* English 4-line notebook */
+  .en-lines {
+    padding: 14px 0 10px;
+    text-align: center;
+    background:
+      linear-gradient(to bottom, transparent 20px, var(--guide) 20px, var(--guide) 21px, transparent 21px),
+      linear-gradient(to bottom, transparent 40px, var(--rule) 40px, var(--rule) 41px, transparent 41px),
+      linear-gradient(to bottom, transparent 66px, var(--accent) 66px, var(--accent) 67px, transparent 67px),
+      linear-gradient(to bottom, transparent 84px, var(--guide) 84px, var(--guide) 85px, transparent 85px);
+  }
+  .en-word { font-size: 44px; font-weight: 700; line-height: 74px; color: var(--ink); }
+  .en-phonetic { font-family: var(--font-mono, monospace); font-size: 13px; color: var(--ink-2); }
+  .en-meaning { font-size: 15px; font-weight: 600; margin-top: 3px; }
+  .en-sent { font-size: 12px; color: var(--ink-2); margin-top: 5px; }
+
+  /* Math */
+  .math-stage { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .math-tag { font-size: 12px; color: var(--ink-2); margin-bottom: 10px; }
+  .math-eq { font-family: var(--font-mono, monospace); font-size: 44px; font-weight: 700; color: var(--ink); }
+  .math-opts { display: flex; gap: 12px; margin-top: 18px; width: 100%; max-width: 420px; }
+  .opt-key { flex: 1; height: 42px; border: 1.5px solid var(--rule); background: var(--paper-card); border-radius: 5px; font-family: var(--font-mono, monospace); font-size: 19px; font-weight: 700; color: var(--ink); cursor: pointer; }
+  .opt-key.correct { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+  /* AI */
+  .ai-log { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+  .q-line { border-left: 2.5px solid var(--ink); padding-left: 12px; font-size: 14px; font-weight: 600; }
+  .a-line { border-left: 2.5px solid var(--accent); padding-left: 12px; font-size: 14px; line-height: 1.65; }
+  .a-label { font-size: 11px; color: var(--accent); font-weight: 700; margin-bottom: 4px; }
+
+  /* Focus */
+  .focus-stage { flex: 1; display: flex; align-items: center; justify-content: center; gap: 30px; }
+  .dial { width: 146px; height: 146px; border-radius: 50%; border: 2px solid var(--ink); background: var(--paper-card); position: relative; display: flex; align-items: center; justify-content: center; }
+  .dial-ring { position: absolute; inset: 6px; border-radius: 50%; background: conic-gradient(var(--accent) 0deg 260deg, var(--rule) 260deg 360deg); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 6px), #000 calc(100% - 5px)); mask: radial-gradient(farthest-side, transparent calc(100% - 6px), #000 calc(100% - 5px)); }
+  .dial-time { font-family: var(--font-mono, monospace); font-size: 30px; font-weight: 700; }
+  .preset-row { display: flex; gap: 8px; margin-top: 8px; }
+  .preset-btn { border: 1px solid var(--rule); background: var(--paper-card); color: var(--ink); padding: 4px 10px; border-radius: 4px; font-size: 12px; font-family: var(--font-mono, monospace); cursor: pointer; }
+  .preset-btn.active { border-color: var(--accent); color: var(--accent); font-weight: 700; }
+
+  .ext-nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .ext-btn { border: 1px solid var(--border, #3f3f46); background: var(--secondary, #27272a); color: var(--foreground, #e4e4e7); font-size: 12px; padding: 5px 10px; border-radius: 6px; cursor: pointer; }
+  .ext-btn.active { background: var(--primary, #fafafa); color: var(--primary-foreground, #18181b); border-color: var(--primary, #fafafa); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="ctrl-bar">
+    <div class="seg" id="gradeSeg">
+      <button class="active" data-g="low">小学低年级 (1-3)</button>
+      <button data-g="high">小学高年级 (4-6)</button>
+      <button data-g="junior">初中</button>
+    </div>
+    <span class="spec-note">LX04 800×480 · 纸感桌面 + 每日作业 TODO</span>
+  </div>
+
+  <div class="bezel">
+    <div class="screen" id="screen">
+      <div class="topbar">
+        <div class="tb-left">
+          <span class="tb-grade" id="tbGrade">二年级</span>
+          <span><span class="dot-live"></span>唤醒词：小智老师</span>
+        </div>
+        <div class="tb-right">
+          <span>Wi-Fi</span>
+          <button class="tb-action" onclick="switchView('home')">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            家长
+          </button>
+        </div>
+      </div>
+
+      <!-- HOME VIEW -->
+      <div class="home" id="v-home">
+        <div class="home-left">
+          <div>
+            <div class="clock-big">16:35</div>
+            <div class="clock-date">11月25日 · 星期三</div>
+          </div>
+
+          <div class="progress-block" onclick="switchView('todo')">
+            <div class="prog-head"><span>今日作业进度</span><strong id="homeTodoCount">1 / 4 已完成 ›</strong></div>
+            <div class="prog-dots" id="homeDots">
+              <div class="pdot done"></div>
+              <div class="pdot now"></div>
+              <div class="pdot"></div>
+              <div class="pdot"></div>
+            </div>
+          </div>
+
+          <button class="mic-trigger" onclick="switchView('ai')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="17" x2="12" y2="21"/><line x1="8" y1="21" x2="16" y2="21"/></svg>
+            按住提问 · AI 老师
+          </button>
+        </div>
+
+        <div class="home-right">
+          <button class="dir-row" onclick="switchView('todo')">
+            <span class="dir-num">01</span>
+            <span class="dir-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+            <span class="dir-info"><div class="dir-title">今日作业 · TODO</div><div class="dir-sub">家长已下发 4 项学习任务</div></span>
+            <span class="dir-meta highlight" id="dirTodoMeta">待完成 3</span><span class="dir-arrow">›</span>
+          </button>
+          <button class="dir-row" onclick="switchView('en')">
+            <span class="dir-num">02</span>
+            <span class="dir-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16"/><path d="M6 15l4-10 4 10"/><path d="M7.5 11.5h5"/><path d="M16 11.5h4"/><path d="M18 9.5v6"/></svg></span>
+            <span class="dir-info"><div class="dir-title">英语</div><div class="dir-sub">四线格词卡 · 跟读朗读</div></span>
+            <span class="dir-meta">08/10</span><span class="dir-arrow">›</span>
+          </button>
+          <button class="dir-row" onclick="switchView('cn')">
+            <span class="dir-num">03</span>
+            <span class="dir-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="1"/><line x1="12" y1="4" x2="12" y2="20" stroke-dasharray="2 2"/><line x1="4" y1="12" x2="20" y2="12" stroke-dasharray="2 2"/></svg></span>
+            <span class="dir-info"><div class="dir-title">语文</div><div class="dir-sub">田字格听写报幕 · 古诗</div></span>
+            <span class="dir-meta">第5课</span><span class="dir-arrow">›</span>
+          </button>
+          <button class="dir-row" onclick="switchView('math')">
+            <span class="dir-num">04</span>
+            <span class="dir-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="5" y1="9" x2="11" y2="9"/><line x1="8" y1="6" x2="8" y2="12"/><line x1="14" y1="9" x2="19" y2="9"/><line x1="5" y1="16" x2="11" y2="16"/><line x1="14" y1="15" x2="19" y2="15"/><line x1="14" y1="18" x2="19" y2="18"/></svg></span>
+            <span class="dir-info"><div class="dir-title">数学</div><div class="dir-sub">分年级口算 · 启发讲题</div></span>
+            <span class="dir-meta">10 题</span><span class="dir-arrow">›</span>
+          </button>
+          <button class="dir-row" onclick="switchView('focus')">
+            <span class="dir-num">05</span>
+            <span class="dir-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><polyline points="12 9 12 13 15 15"/><line x1="9" y1="2" x2="15" y2="2"/></svg></span>
+            <span class="dir-info"><div class="dir-title">专注计时</div><div class="dir-sub">番茄钟 · 纸质作业计时</div></span>
+            <span class="dir-meta">20:00</span><span class="dir-arrow">›</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 01 DAILY TODO & PARENT HOMEWORK -->
+      <div class="sub" id="v-todo">
+        <div class="sub-head">
+          <button class="back-btn" onclick="switchView('home')">← 返回</button>
+          <span class="sub-name">今日作业 · TODO</span>
+          <span class="sub-meta">家长后台已同步</span>
+        </div>
+        <div class="sub-body">
+          <div class="todo-list" id="todoList">
+            <div class="todo-item done">
+              <button class="chk" onclick="toggleTodo(this)">✓</button>
+              <div class="todo-text">
+                <div class="todo-title">英语：跟读 Unit 3 核心单词 10 个</div>
+                <div class="todo-sub">英语 · 已于 16:12 完成</div>
+              </div>
+              <button class="go-link" onclick="switchView('en')">再读一遍</button>
+            </div>
+            <div class="todo-item">
+              <button class="chk" onclick="toggleTodo(this)"></button>
+              <div class="todo-text">
+                <div class="todo-title">语文：听写第 5 课生字词（12 个）</div>
+                <div class="todo-sub">语文 · 家长已下发词表 · 约 10 分钟</div>
+              </div>
+              <button class="go-link accent" onclick="switchView('cn')">去听写 →</button>
+            </div>
+            <div class="todo-item">
+              <button class="chk" onclick="toggleTodo(this)"></button>
+              <div class="todo-text">
+                <div class="todo-title">数学：每日口算练习 10 题</div>
+                <div class="todo-sub">数学 · 自动记录错题 · 约 8 分钟</div>
+              </div>
+              <button class="go-link accent" onclick="switchView('math')">去答题 →</button>
+            </div>
+            <div class="todo-item">
+              <button class="chk" onclick="toggleTodo(this)"></button>
+              <div class="todo-text">
+                <div class="todo-title">课外阅读纸质书 20 分钟</div>
+                <div class="todo-sub">自主任务 · 可配合番茄钟计时</div>
+              </div>
+              <button class="go-link" onclick="switchView('focus')">开始计时</button>
+            </div>
+          </div>
+          <div class="btn-bar">
+            <button class="hw-btn">语音播报今日作业</button>
+            <button class="hw-btn dark" onclick="switchView('home')">返回时钟桌面</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI TEACHER -->
+      <div class="sub" id="v-ai">
+        <div class="sub-head">
+          <button class="back-btn" onclick="switchView('home')">← 返回</button>
+          <span class="sub-name">AI 老师 · DeepSeek</span>
+          <span class="sub-meta">语音直答</span>
+        </div>
+        <div class="sub-body">
+          <div class="ai-log">
+            <div class="q-line" id="aiQ">“为什么天空是蓝色的？”</div>
+            <div class="a-line">
+              <div class="a-label">解答</div>
+              <div id="aiA">太阳光里其实藏着七种颜色。蓝光的波长比较短，遇到空气中的小微粒会向四面八方散开，所以我们抬头看到的天空就呈现蔚蓝色。</div>
+            </div>
+          </div>
+          <div class="btn-bar">
+            <button class="hw-btn">朗读一遍</button>
+            <button class="hw-btn">换简单说法</button>
+            <button class="hw-btn primary">按住继续问</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ENGLISH -->
+      <div class="sub" id="v-en">
+        <div class="sub-head">
+          <button class="back-btn" onclick="switchView('home')">← 返回</button>
+          <span class="sub-name">英语 · 词卡与跟读</span>
+          <span class="sub-meta">03 / 10</span>
+        </div>
+        <div class="sub-body">
+          <div style="text-align:center;">
+            <div class="en-lines"><div class="en-word" id="enWord">butterfly</div></div>
+            <div class="en-phonetic" id="enPh">/ˈbʌtərflaɪ/</div>
+            <div class="en-meaning" id="enCn">n. 蝴蝶</div>
+            <div class="en-sent" id="enEx">Look at the butterfly in the garden.</div>
+          </div>
+          <div class="btn-bar">
+            <button class="hw-btn">标准发音</button>
+            <button class="hw-btn primary">按住跟读</button>
+            <button class="hw-btn dark">下一个 →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHINESE -->
+      <div class="sub" id="v-cn">
+        <div class="sub-head">
+          <button class="back-btn" onclick="switchView('home')">← 返回</button>
+          <span class="sub-name">语文 · 生字听写报幕</span>
+          <span class="sub-meta">04 / 12</span>
+        </div>
+        <div class="sub-body">
+          <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;">
+            <div class="tz-row" id="tzRow">
+              <div class="tz-col"><div class="tz-py">chūn</div><div class="tz-box"><span>春</span></div></div>
+              <div class="tz-col"><div class="tz-py">nuǎn</div><div class="tz-box"><span>暖</span></div></div>
+              <div class="tz-col"><div class="tz-py">huā</div><div class="tz-box"><span>花</span></div></div>
+              <div class="tz-col"><div class="tz-py">kāi</div><div class="tz-box"><span>开</span></div></div>
+            </div>
+            <div style="font-size:12px;color:var(--ink-2);margin-top:12px;">点击下方“遮住汉字”进入纯语音听写，写完再统一核对</div>
+          </div>
+          <div class="btn-bar">
+            <button class="hw-btn" onclick="toggleMask()">遮住 / 显示汉字</button>
+            <button class="hw-btn primary">报读两遍</button>
+            <button class="hw-btn dark">下一个词 →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MATH -->
+      <div class="sub" id="v-math">
+        <div class="sub-head">
+          <button class="back-btn" onclick="switchView('home')">← 返回</button>
+          <span class="sub-name">数学 · 分年级口算</span>
+          <span class="sub-meta">第 6 / 10 题</span>
+        </div>
+        <div class="sub-body">
+          <div class="math-stage">
+            <div class="math-tag" id="mathTag">二年级 · 进位加法（点选或语音报答）</div>
+            <div class="math-eq" id="mathEq">37 + 28 = ?</div>
+            <div class="math-opts">
+              <button class="opt-key">55</button>
+              <button class="opt-key correct">65</button>
+              <button class="opt-key">63</button>
+            </div>
+          </div>
+          <div class="btn-bar">
+            <button class="hw-btn">语音报答案</button>
+            <button class="hw-btn primary">请 AI 启发思路</button>
+            <button class="hw-btn dark">下一题 →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- FOCUS -->
+      <div class="sub" id="v-focus">
+        <div class="sub-head">
+          <button class="back-btn" onclick="switchView('home')">← 返回</button>
+          <span class="sub-name">专注计时 · 番茄钟</span>
+          <span class="sub-meta">关联：课外阅读</span>
+        </div>
+        <div class="sub-body">
+          <div class="focus-stage">
+            <div class="dial">
+              <div class="dial-ring"></div>
+              <div class="dial-time">18:42</div>
+            </div>
+            <div>
+              <div style="font-size:17px;font-weight:700;">课外阅读纸质书</div>
+              <div style="font-size:12px;color:var(--ink-2);margin-top:4px;">倒计时结束自动勾选对应 TODO</div>
+              <div class="preset-row">
+                <button class="preset-btn">15m</button>
+                <button class="preset-btn active">20m</button>
+                <button class="preset-btn">25m</button>
+                <button class="preset-btn">40m</button>
+              </div>
+            </div>
+          </div>
+          <div class="btn-bar">
+            <button class="hw-btn">重置</button>
+            <button class="hw-btn dark">暂停计时</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ext-nav" id="extNav">
+    <button class="ext-btn active" data-v="home">主桌面</button>
+    <button class="ext-btn" data-v="todo">今日作业 TODO</button>
+    <button class="ext-btn" data-v="ai">AI 老师</button>
+    <button class="ext-btn" data-v="en">英语四线格</button>
+    <button class="ext-btn" data-v="cn">语文田字格</button>
+    <button class="ext-btn" data-v="math">数学口算</button>
+    <button class="ext-btn" data-v="focus">专注计时</button>
+  </div>
+</div>
+
+<script>
+const grades = {
+  low: {
+    junior: false, grade: '二年级 · 拼音辅助',
+    aiQ: '“为什么天空是蓝色的？”',
+    aiA: '太阳光里其实藏着七种颜色。蓝光的波长比较短，遇到空气中的小微粒会向四面八方散开，所以我们抬头看到的天空就呈现蔚蓝色。',
+    enWord: 'butterfly', enPh: '/ˈbʌtərflaɪ/', enCn: 'n. 蝴蝶', enEx: 'Look at the butterfly in the garden.',
+    cn: [['chūn','春'],['nuǎn','暖'],['huā','花'],['kāi','开']],
+    mathTag: '二年级 · 进位加法（点选或语音报答）', mathEq: '37 + 28 = ?'
+  },
+  high: {
+    junior: false, grade: '五年级 · 进阶模式',
+    aiQ: '“‘春风又绿江南岸’为什么用‘绿’字？”',
+    aiA: '王安石曾反复推敲“到、过、入、满”，最终定为“绿”字，把形容词活用为动词，一下写出了春风吹拂、大地染绿的动态画面。',
+    enWord: 'curiosity', enPh: '/ˌkjʊriˈɑːsəti/', enCn: 'n. 好奇心', enEx: 'Curiosity helps us understand the world.',
+    cn: [['qín','勤'],['néng','能'],['bǔ','补'],['zhuō','拙']],
+    mathTag: '五年级 · 小数巧算（提示：拆解 4.8）', mathEq: '2.5 × 4.8 = ?'
+  },
+  junior: {
+    junior: true, grade: '初二 · 极简靛蓝',
+    aiQ: '“y = -2x + 3 的图像经过哪几个象限？”',
+    aiA: '斜率 k = -2 < 0（从左向右下降），截距 b = 3 > 0（交于 y 轴正半轴），因此直线依次经过第一、二、四象限。',
+    enWord: 'sustainable', enPh: '/səˈsteɪnəbl/', enCn: 'adj. 可持续的', enEx: 'Solar power is a sustainable energy source.',
+    cn: [['','不'],['','以'],['','物'],['','喜']],
+    mathTag: '初中 · 一元一次方程求解', mathEq: '3(x - 2) = 2x + 5'
+  }
+};
+
+function switchView(v) {
+  document.getElementById('v-home').style.display = (v === 'home') ? 'flex' : 'none';
+  ['todo','ai','en','cn','math','focus'].forEach(id => {
+    document.getElementById('v-' + id).classList.toggle('active', id === v);
+  });
+  document.querySelectorAll('#extNav button').forEach(b => b.classList.toggle('active', b.dataset.v === v));
+}
+
+function toggleMask() {
+  document.querySelectorAll('.tz-box').forEach(el => el.classList.toggle('masked'));
+}
+
+function toggleTodo(btn) {
+  const item = btn.closest('.todo-item');
+  const isDone = item.classList.toggle('done');
+  btn.textContent = isDone ? '✓' : '';
+  const all = document.querySelectorAll('#todoList .todo-item');
+  const done = document.querySelectorAll('#todoList .todo-item.done').length;
+  const remain = all.length - done;
+  document.getElementById('homeTodoCount').textContent = `${done} / ${all.length} 已完成 ›`;
+  document.getElementById('dirTodoMeta').textContent = remain > 0 ? `待完成 ${remain}` : '全部完成';
+  const dots = document.getElementById('homeDots');
+  dots.innerHTML = Array.from(all).map((_, i) =>
+    `<div class="pdot ${i < done ? 'done' : (i === done ? 'now' : '')}"></div>`
+  ).join('');
+}
+
+document.querySelectorAll('#extNav button').forEach(b => b.addEventListener('click', () => switchView(b.dataset.v)));
+
+document.querySelectorAll('#gradeSeg button').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('#gradeSeg button').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    const d = grades[b.dataset.g];
+    document.getElementById('screen').classList.toggle('junior', d.junior);
+    document.getElementById('tbGrade').textContent = d.grade;
+    document.getElementById('aiQ').textContent = d.aiQ;
+    document.getElementById('aiA').textContent = d.aiA;
+    document.getElementById('enWord').textContent = d.enWord;
+    document.getElementById('enPh').textContent = d.enPh;
+    document.getElementById('enCn').textContent = d.enCn;
+    document.getElementById('enEx').textContent = d.enEx;
+    document.getElementById('mathTag').textContent = d.mathTag;
+    document.getElementById('mathEq').textContent = d.mathEq;
+    document.getElementById('tzRow').innerHTML = d.cn.map(([py, ch]) =>
+      `<div class="tz-col"><div class="tz-py">${py}</div><div class="tz-box"><span>${ch}</span></div></div>`
+    ).join('');
+  });
+});
+</script>
+</body>
+</html>

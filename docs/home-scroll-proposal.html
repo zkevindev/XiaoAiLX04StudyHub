@@ -1,0 +1,177 @@
+<style>
+#lx04-home-proposal{--desk-paper:light-dark(#f3f5ef,#202720);--desk-surface:light-dark(#ffffff,#2b342b);--desk-ink:light-dark(#2d4437,#e7eee3);--desk-muted:light-dark(#697769,#b4c1af);--desk-line:light-dark(#dce3d7,#455341);--desk-green:light-dark(#3b6251,#b9d5a7);--desk-on-green:light-dark(#ffffff,#25351e);--desk-task:light-dark(#fff4e4,#3c3529);--desk-chip:light-dark(#e7edde,#364330);--desk-honey:light-dark(#edcea0,#c4a46e);--desk-shadow:light-dark(#2c412115,#00000030);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:var(--desk-ink);width:100%;}
+#lx04-home-proposal *{box-sizing:border-box}
+#lx04-home-proposal .proposal-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px;color:var(--muted-foreground);font-size:12px;line-height:1.5}
+#lx04-home-proposal .product{height:480px;padding:16px;border-radius:var(--radius,16px);background:var(--desk-paper);position:relative;overflow:hidden;isolation:isolate;}
+#lx04-home-proposal .appbar{height:54px;display:flex;align-items:center;gap:14px;padding:0 4px 10px;border-bottom:1px solid var(--desk-line)}
+#lx04-home-proposal .brand{font-size:20px;font-weight:750;white-space:nowrap;letter-spacing:.5px}
+#lx04-home-proposal .grade{background:var(--desk-chip);font-size:12px;padding:5px 9px;border-radius:7px;white-space:nowrap}
+#lx04-home-proposal .clock{font-size:15px;font-weight:600;margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
+#lx04-home-proposal button{font-family:inherit;cursor:pointer;touch-action:manipulation}
+#lx04-home-proposal button:focus-visible{outline:3px solid var(--desk-green);outline-offset:3px}
+#lx04-home-proposal .parent{border:0;background:transparent;color:var(--desk-muted);min-height:44px;padding:0 12px;font-size:14px;white-space:nowrap}
+#lx04-home-proposal .feed{height:calc(100% - 54px);overflow-y:auto;overflow-x:hidden;scroll-behavior:smooth;overscroll-behavior:contain;padding:18px 8px 86px 4px;scrollbar-color:var(--desk-honey) transparent;scrollbar-width:thin;}
+#lx04-home-proposal .feed::-webkit-scrollbar{width:5px}
+#lx04-home-proposal .feed::-webkit-scrollbar-thumb{background:var(--desk-honey);border-radius:10px}
+#lx04-home-proposal h1,#lx04-home-proposal h2,#lx04-home-proposal h3,#lx04-home-proposal p{margin:0}
+#lx04-home-proposal .hello{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:17px}
+#lx04-home-proposal h1{font-size:25px;font-weight:720;line-height:1.35;letter-spacing:.3px}
+#lx04-home-proposal .greeting-note{font-size:13px;line-height:1.5;margin-top:4px;color:var(--desk-muted)}
+#lx04-home-proposal .stars{border:0;color:var(--desk-ink);background:var(--desk-chip);border-radius:14px;min-height:48px;min-width:88px;padding:8px 14px;white-space:nowrap;font-size:15px;font-weight:650}
+#lx04-home-proposal .today{background:var(--desk-task);border-radius:22px;padding:16px 20px;display:grid;grid-template-columns:minmax(0,1fr) 132px;column-gap:12px;position:relative}
+#lx04-home-proposal .task-head{display:flex;justify-content:space-between;align-items:center;gap:12px;grid-column:1/-1;font-size:14px;color:var(--desk-muted);margin-bottom:10px}
+#lx04-home-proposal .task-head strong{font-weight:600;color:var(--desk-ink)}
+#lx04-home-proposal .task-title{font-size:27px;font-weight:750;line-height:1.3;margin-bottom:5px}
+#lx04-home-proposal .task-sub{font-size:15px;line-height:1.5;color:var(--desk-muted)}
+#lx04-home-proposal .actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:12px}
+#lx04-home-proposal .start{border:0;min-height:50px;padding:10px 24px;font-size:17px;font-weight:650;border-radius:15px;background:var(--desk-green);color:var(--desk-on-green);transition:transform .14s}
+#lx04-home-proposal .start:active,#lx04-home-proposal .tile:active{transform:scale(.97)}
+#lx04-home-proposal .all-tasks{border:0;background:transparent;color:var(--desk-ink);min-height:48px;padding:8px 4px;font-size:14px}
+#lx04-home-proposal .pet-art{height:124px;align-self:end;position:relative;overflow:hidden;border-radius:50%;background:#fff7eb;}
+#lx04-home-proposal .pet-art img{position:absolute;width:360px!important;max-width:none!important;height:175px;left:-114px;top:-18px;pointer-events:none;}
+#lx04-home-proposal .progress{grid-column:1/-1;height:6px;background:var(--desk-honey);border-radius:4px;overflow:hidden;margin-top:12px}
+#lx04-home-proposal .progress-fill{height:100%;width:25%;background:var(--desk-green);border-radius:4px;transition:width .25s}
+#lx04-home-proposal .section{margin-top:28px;scroll-margin-top:12px}
+#lx04-home-proposal .section-heading{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin-bottom:14px}
+#lx04-home-proposal h2{font-size:21px;line-height:1.3;font-weight:700}
+#lx04-home-proposal .section-heading span{font-size:12px;color:var(--desk-muted)}
+#lx04-home-proposal .subjects{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#lx04-home-proposal .tile{border:0;background:var(--desk-surface);border-radius:17px;min-height:104px;padding:16px;display:flex;gap:14px;align-items:center;text-align:left;color:var(--desk-ink);transition:transform .14s}
+#lx04-home-proposal .symbol{flex:0 0 48px;height:48px;display:grid;place-items:center;border-radius:12px;background:var(--desk-chip);font-size:23px;font-weight:700}
+#lx04-home-proposal .tile h3{font-size:18px;line-height:1.3;font-weight:650}
+#lx04-home-proposal .tile p{font-size:12px;line-height:1.5;color:var(--desk-muted);margin-top:5px}
+#lx04-home-proposal .rest-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:12px}
+#lx04-home-proposal .rest-tile{background:var(--desk-surface);color:var(--desk-ink);border:0;border-radius:18px;min-height:134px;text-align:left;padding:18px;position:relative}
+#lx04-home-proposal .rest-tile h3{font-size:20px;font-weight:650;margin-bottom:9px}
+#lx04-home-proposal .rest-tile p{font-size:13px;color:var(--desk-muted);line-height:1.6}
+#lx04-home-proposal .book-spines{display:flex;align-items:flex-end;gap:5px;position:absolute;right:17px;bottom:17px;height:40px;color:var(--desk-green)}
+#lx04-home-proposal .book-spines b{display:block;width:12px;height:35px;background:currentColor;border-radius:3px;opacity:.25}
+#lx04-home-proposal .book-spines b:nth-child(2){height:40px;opacity:.5;transform:rotate(-8deg);margin-right:2px}
+#lx04-home-proposal .book-spines b:nth-child(3){height:29px;opacity:.8}
+#lx04-home-proposal .growth{background:var(--desk-chip);border-radius:18px;padding:18px;display:flex;justify-content:space-between;gap:16px;align-items:center}
+#lx04-home-proposal .growth p{font-size:13px;line-height:1.6;color:var(--desk-muted);margin-top:6px}
+#lx04-home-proposal .growth h3{font-size:19px;font-weight:650}
+#lx04-home-proposal .growth button{border:1px solid var(--desk-line);border-radius:12px;background:var(--desk-surface);color:var(--desk-ink);padding:10px 14px;min-height:48px;white-space:nowrap;font-size:14px}
+#lx04-home-proposal .pet-link{border:0;background:transparent;display:flex;justify-content:space-between;width:100%;align-items:center;text-align:left;padding:20px 4px;color:var(--desk-ink);font-size:17px;min-height:72px}
+#lx04-home-proposal .pet-link small{font-size:13px;color:var(--desk-muted);margin-left:12px}
+#lx04-home-proposal .voice{position:absolute;z-index:2;right:28px;bottom:20px;display:flex;gap:10px;align-items:center;border:0;border-radius:28px;min-height:50px;background:var(--desk-green);color:var(--desk-on-green);padding:12px 18px;font-size:15px;font-weight:600;box-shadow:0 4px 16px var(--desk-shadow)}
+#lx04-home-proposal .voice-dot{display:block;width:9px;height:9px;border-radius:50%;background:currentColor}
+#lx04-home-proposal .scroll-hint{position:absolute;bottom:24px;left:28px;background:var(--desk-paper);color:var(--desk-muted);border:0;min-height:44px;padding:9px 10px;border-radius:12px;font-size:12px;transition:opacity .2s;}
+#lx04-home-proposal .scroll-hint[hidden]{display:none}
+#lx04-home-proposal .overlay{position:absolute;inset:0;z-index:5;background:var(--desk-shadow);display:flex;align-items:center;justify-content:center;padding:20px;}
+#lx04-home-proposal .overlay[hidden]{display:none}
+#lx04-home-proposal .dialog{width:min(100%,460px);max-height:100%;overflow:auto;background:var(--desk-surface);color:var(--desk-ink);border-radius:22px;padding:22px;box-shadow:0 12px 36px var(--desk-shadow)}
+#lx04-home-proposal .dialog-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}
+#lx04-home-proposal .dialog-head h2{font-size:21px}
+#lx04-home-proposal .close{border:0;background:var(--desk-chip);color:var(--desk-ink);border-radius:12px;min-height:44px;padding:8px 12px;font-size:13px}
+#lx04-home-proposal .dialog p{font-size:15px;line-height:1.7;color:var(--desk-muted)}
+#lx04-home-proposal .task-choice{width:100%;display:flex;justify-content:space-between;gap:16px;align-items:center;text-align:left;border:0;border-bottom:1px solid var(--desk-line);background:transparent;color:var(--desk-ink);min-height:64px;padding:12px 0;font-size:16px}
+#lx04-home-proposal .task-choice small{font-size:12px;color:var(--desk-muted);white-space:nowrap}
+#lx04-home-proposal .dialog .start{margin-top:18px;font-size:15px}
+#lx04-home-proposal .speech{background:var(--desk-chip);border-radius:14px;padding:14px;margin-top:14px;line-height:1.6;font-size:15px}
+#lx04-home-proposal.compact .section{margin-top:20px}
+#lx04-home-proposal.compact .today{padding:14px 18px}
+#lx04-home-proposal.compact .tile{min-height:88px}
+@media(max-width:520px){
+#lx04-home-proposal .product{height:560px;padding:12px}
+#lx04-home-proposal .appbar{gap:8px}
+#lx04-home-proposal .brand{font-size:18px}
+#lx04-home-proposal .grade{display:none}
+#lx04-home-proposal .clock{font-size:13px}
+#lx04-home-proposal .parent{padding:0 6px;font-size:13px}
+#lx04-home-proposal .feed{padding-right:4px}
+#lx04-home-proposal h1{font-size:21px}
+#lx04-home-proposal .stars{min-width:68px;padding:8px 10px;font-size:14px}
+#lx04-home-proposal .today{grid-template-columns:minmax(0,1fr) 86px;padding:16px;gap:8px}
+#lx04-home-proposal .task-head{font-size:12px}
+#lx04-home-proposal .task-title{font-size:23px}
+#lx04-home-proposal .task-sub{font-size:13px}
+#lx04-home-proposal .pet-art{height:116px;width:86px}
+#lx04-home-proposal .pet-art img{width:315px!important;height:153px;left:-114px;top:-15px}
+#lx04-home-proposal .actions{grid-column:1/-1;gap:8px;margin-top:12px}
+#lx04-home-proposal .task-main{display:contents}
+#lx04-home-proposal .task-title,#lx04-home-proposal .task-sub{grid-column:1}
+#lx04-home-proposal .task-title{grid-row:2}
+#lx04-home-proposal .task-sub{grid-row:3}
+#lx04-home-proposal .pet-art{grid-row:2/4;grid-column:2}
+#lx04-home-proposal .actions{grid-row:4;position:relative;z-index:1}
+#lx04-home-proposal .start{font-size:15px;padding:10px 18px}
+#lx04-home-proposal .all-tasks{font-size:12px}
+#lx04-home-proposal .subjects{gap:8px}
+#lx04-home-proposal .tile{padding:12px;gap:9px;min-height:96px}
+#lx04-home-proposal .symbol{flex-basis:32px;height:38px;font-size:19px;border-radius:9px}
+#lx04-home-proposal .tile h3{font-size:16px}
+#lx04-home-proposal .tile p{font-size:11px}
+#lx04-home-proposal .section-heading span{display:none}
+#lx04-home-proposal h2{font-size:19px}
+#lx04-home-proposal .rest-grid{grid-template-columns:1fr 1fr}
+#lx04-home-proposal .rest-tile{padding:14px;min-height:132px}
+#lx04-home-proposal .rest-tile h3{font-size:18px}
+#lx04-home-proposal .rest-tile p{font-size:12px}
+#lx04-home-proposal .book-spines{display:none}
+#lx04-home-proposal .growth{padding:14px;gap:10px;flex-wrap:wrap}
+#lx04-home-proposal .growth h3{font-size:17px}
+#lx04-home-proposal .voice{right:20px;bottom:16px;padding:11px 15px;font-size:14px}
+#lx04-home-proposal .scroll-hint{left:18px;bottom:20px;font-size:11px}
+#lx04-home-proposal .pet-link{font-size:15px}
+#lx04-home-proposal .pet-link small{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){#lx04-home-proposal .feed{scroll-behavior:auto}#lx04-home-proposal *{transition:none!important}}
+</style>
+<div id="lx04-home-proposal">
+  <div class="proposal-meta"><span>首页改版方案 · 示例数据</span><span>纵向滑动，内容逐层展开</span></div>
+  <div class="product" aria-label="LX04 学习桌面首页改版原型">
+    <header class="appbar">
+      <div class="brand">小小学习桌</div><span class="grade">一年级</span>
+      <time class="clock">16:20　周三</time><button class="parent" data-open="parent">家长</button>
+    </header>
+    <main class="feed" aria-label="可上下滑动的首页内容">
+      <div class="hello"><div><h1>今天也一起加油</h1><p class="greeting-note">每次完成一小步，就很棒。</p></div><button class="stars" data-open="growth">★ 12</button></div>
+      <section class="today" aria-label="今日任务">
+        <div class="task-head"><strong>今天的下一步</strong><span class="task-count">已完成 1 / 4</span></div>
+        <div class="task-main"><h2 class="task-title">语文听写</h2><p class="task-sub">第 3 课生字，8 个词</p><div class="actions"><button class="start start-task">开始听写</button><button class="all-tasks">全部任务</button></div></div>
+        <div class="pet-art" aria-hidden="true"><img src="./pet-preview/cat-idle.png" alt=""></div>
+        <div class="progress" role="progressbar" aria-label="今日任务进度" aria-valuemin="0" aria-valuemax="4" aria-valuenow="1"><div class="progress-fill"></div></div>
+      </section>
+      <section class="section" id="lx04-subjects"><div class="section-heading"><h2>学科小天地</h2><span>选一门，练一点点</span></div><div class="subjects">
+        <button class="tile" data-open="english"><span class="symbol" aria-hidden="true">Aa</span><div><h3>英语词卡</h3><p>听发音，开口跟读</p></div></button>
+        <button class="tile" data-open="chinese"><span class="symbol" aria-hidden="true">字</span><div><h3>语文练习</h3><p>听写、古诗与背诵</p></div></button>
+        <button class="tile" data-open="math"><span class="symbol" aria-hidden="true">＋</span><div><h3>数学口算</h3><p>练口算，回顾错题</p></div></button>
+        <button class="tile" data-open="focus"><span class="symbol" aria-hidden="true">20′</span><div><h3>专注一下</h3><p>给眼前的小事一点时间</p></div></button>
+      </div></section>
+      <section class="section" id="lx04-rest"><div class="section-heading"><h2>休息一会儿</h2><span>也给想象力留点时间</span></div><div class="rest-grid">
+        <button class="rest-tile" data-open="story"><h3>听个故事</h3><p>带拼音的小小绘本<br>看一看，也听一听</p><span class="book-spines" aria-hidden="true"><b></b><b></b><b></b></span></button>
+        <button class="rest-tile" data-open="music"><h3>听听音乐</h3><p>儿歌、英语熏听<br>挑一张喜欢的歌单</p></button>
+      </div></section>
+      <section class="section" id="lx04-growth"><div class="section-heading"><h2>我的小小成长</h2><span>每一份努力都记得</span></div><div class="growth"><div><h3>已经攒下 12 颗星星</h3><p>连续打卡 3 天，慢慢积攒小心愿。</p></div><button data-open="growth">看看星星罐</button></div>
+      <button class="pet-link" data-open="pet"><span>去看看小橘</span><small>摸摸头，充充电</small></button></section>
+    </main>
+    <button class="scroll-hint">向下滑，还有更多 ↓</button>
+    <button class="voice" data-open="teacher"><span class="voice-dot" aria-hidden="true"></span>问 AI 老师</button>
+    <div class="overlay" hidden><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="lx04-dialog-title"><div class="dialog-head"><h2 id="lx04-dialog-title"></h2><button class="close">回到首页</button></div><div class="dialog-body"></div></section></div>
+  </div>
+</div>
+<script>
+(()=>{
+ const root=document.getElementById('lx04-home-proposal');
+ const feed=root.querySelector('.feed'),overlay=root.querySelector('.overlay'),dialogTitle=root.querySelector('#lx04-dialog-title'),dialogBody=root.querySelector('.dialog-body');
+ let previousFocus=null,completionTimer=null;
+ const tasks=[{title:'英语词卡',sub:'Unit 2，读完 6 个单词',action:'开始跟读',done:true},{title:'语文听写',sub:'第 3 课生字，8 个词',action:'开始听写',done:false},{title:'数学口算',sub:'20 以内加减法，10 道题',action:'开始口算',done:false},{title:'专注阅读',sub:'读一本喜欢的书，20 分钟',action:'开始专注',done:false}];
+ let selected=1;
+ const settings={density:'舒展',companion:true};
+ function render(){root.classList.toggle('compact',settings.density==='紧凑');root.querySelector('.pet-art').hidden=!settings.companion;root.querySelector('.today').style.gridTemplateColumns=settings.companion?'':'minmax(0,1fr)';const done=tasks.filter(task=>task.done).length,stars=11+done;const task=tasks[selected]||{title:'今天全部完成啦',sub:'收好小皇冠，休息一会儿吧。',action:'去看看小橘'};root.querySelector('.task-title').textContent=task.title;root.querySelector('.task-sub').textContent=task.sub;root.querySelector('.start-task').textContent=task.action;root.querySelector('.task-count').textContent='已完成 '+done+' / 4';root.querySelector('.progress').setAttribute('aria-valuenow',done);root.querySelector('.progress-fill').style.width=done*25+'%';root.querySelector('.stars').textContent='★ '+stars;root.querySelector('.growth h3').textContent='已经攒下 '+stars+' 颗星星';}
+ function close(){if(completionTimer!==null){clearTimeout(completionTimer);completionTimer=null;}overlay.hidden=true;if(previousFocus)previousFocus.focus();}
+ function open(title){if(completionTimer!==null){clearTimeout(completionTimer);completionTimer=null;}previousFocus=document.activeElement;dialogTitle.textContent=title;dialogBody.replaceChildren();overlay.hidden=false;root.querySelector('.close').focus();}
+ function paragraph(value){const p=document.createElement('p');p.textContent=value;dialogBody.append(p);}
+ const modules={english:['英语词卡','选择词表后，可以听发音、看释义，再开口跟读。'],chinese:['语文练习','听写、古诗背诵等现有功能，集中从这里进入。'],math:['数学口算','可以做一组口算，也可以回顾还没掌握的错题。'],focus:['专注一下','选好这次要做的事，再开始专注计时。'],story:['听个故事','这里进入带拼音的绘本故事，也能定制想听的故事。'],music:['听听音乐','这里选择儿歌、英语熏听等已有歌单。'],growth:['我的星星罐','看看攒下的星星、成长勋章和家长设置的小心愿。'],pet:['小橘的小窝','从这里进入已经更新的宠物陪伴页，摸摸头、喂零食，或者一起逗球玩。'],parent:['家长入口','家长验证后，查看任务、学习记录、作息和系统设置。'],teacher:['问 AI 老师','老师入口会一直留在这里，滑到下面也能找到。']};
+ root.querySelectorAll('[data-open]').forEach(button=>button.addEventListener('click',()=>{const key=button.dataset.open,item=modules[key];open(item[0]);paragraph(item[1]);if(key==='teacher'){const speech=document.createElement('div');speech.className='speech';speech.textContent='「小屁同学，为什么月亮有时圆、有时弯？」';dialogBody.append(speech);}const note=document.createElement('p');note.style.marginTop='16px';note.style.fontSize='12px';note.textContent='功能入口示意，未连接真实学习数据。';dialogBody.append(note);}));
+ root.querySelector('.all-tasks').addEventListener('click',()=>{open('今天的 4 项小任务');tasks.forEach((task,index)=>{const button=document.createElement('button');button.className='task-choice';const name=document.createElement('span');name.textContent=task.title;const state=document.createElement('small');state.textContent=task.done?'已完成':index===selected?'接下来做':'待完成';button.append(name,state);button.disabled=task.done;button.addEventListener('click',()=>{selected=index;render();close();feed.scrollTo({top:0,behavior:'smooth'});});dialogBody.append(button);});});
+ root.querySelector('.start-task').addEventListener('click',()=>{const task=tasks[selected];if(!task){root.querySelector('[data-open="pet"]').click();return;}open(task.title);paragraph(task.sub);const speech=document.createElement('div');speech.className='speech';speech.textContent='任务结束过程演示：这项练习已来到最后一步。';dialogBody.append(speech);const finish=document.createElement('button');finish.className='start finish-task';finish.textContent='完成本项';finish.addEventListener('click',()=>{if(task.done)return;finish.disabled=true;task.done=true;selected=tasks.findIndex(item=>!item.done);render();dialogTitle.textContent='完成啦！';dialogBody.replaceChildren();paragraph(task.title+'已完成，获得 1 颗星星。');const badge=document.createElement('div');badge.className='speech';badge.textContent='★ +1　正在回到学习桌…';dialogBody.append(badge);feed.style.scrollBehavior='auto';feed.scrollTop=0;feed.style.scrollBehavior='';completionTimer=setTimeout(()=>{completionTimer=null;close();},1500);});dialogBody.append(finish);});
+ root.querySelector('.close').addEventListener('click',close);
+ overlay.addEventListener('click',event=>{if(event.target===overlay)close();});
+ root.addEventListener('keydown',event=>{if(overlay.hidden)return;if(event.key==='Escape')close();if(event.key==='Tab'){const nodes=Array.from(overlay.querySelectorAll('button:not([disabled])'));const first=nodes[0],last=nodes[nodes.length-1];if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}}});
+ const hint=root.querySelector('.scroll-hint');feed.addEventListener('scroll',()=>{hint.hidden=feed.scrollTop>24;},{passive:true});hint.addEventListener('click',()=>{const target=root.querySelector('#lx04-subjects');feed.scrollTo({top:target.offsetTop-feed.offsetTop-12,behavior:'smooth'});});
+ render();
+ if(globalThis.Tweak){const tweak=new Tweak({container:root.querySelector('.product'),onChange:render});tweak.addSelect(settings,'density',{label:'内容间距',options:['舒展','紧凑']});tweak.addToggle(settings,'companion',{label:'首页显示小橘'});}
+})();
+</script>

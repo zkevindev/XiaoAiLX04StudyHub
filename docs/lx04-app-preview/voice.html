@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LX04 实时语音对话原型</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      color: #332822;
+      background: #e6dfd4;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; padding: 16px; }
+    body.demo { display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; }
+    button, select { font: inherit; color: inherit; }
+    button, a.button { cursor: pointer; }
+    a { color: #71432d; }
+    :focus-visible { outline: 2px solid #a14229; outline-offset: 3px; }
+    .workbench { min-width: 0; max-width: 100%; }
+    .review-controls { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; font-size: 14px; }
+    .review-controls label { display: flex; gap: 8px; align-items: center; }
+    .review-controls select, .review-controls button {
+      border: 1px solid #cdbba7; border-radius: 7px; padding: 6px 9px; background: #fffbf4;
+    }
+    .render-window { position: relative; overflow: hidden; border-radius: 15px; box-shadow: 0 14px 36px #46301d22; }
+    .render-window .screen { position: absolute; inset: 0 auto auto 0; transform-origin: top left; }
+    .screen { width: 800px; height: 480px; background: #f4efe6; padding: 16px 24px; }
+    .topbar { height: 52px; display: flex; align-items: center; gap: 18px; }
+    .topbar h1 { font-size: 32px; margin: 0; font-weight: 700; }
+    .button {
+      display: inline-flex; justify-content: center; align-items: center; min-height: 50px;
+      border: 1px solid #ded0c0; border-radius: 13px; background: #fffbf4;
+      padding: 0 17px; font-size: 19px; font-weight: 700; text-decoration: none; color: #332822; white-space: nowrap;
+    }
+    .button:hover { background: #f4e7d8; }
+    .back { min-width: 112px; height: 46px; min-height: 46px; font-size: 17px; }
+    .button.start { color: #fffaf1; background: #285b4c; border-color: #285b4c; }
+    .button.start:hover { background: #1e4a3d; }
+    .button.end { color: #fffaf1; background: #a14229; border-color: #a14229; }
+    .button.end:hover { background: #893721; }
+    .mic {
+      margin-left: auto; display: flex; align-items: center; gap: 8px; padding: 7px 12px;
+      border-radius: 18px; background: #e9e0d2; color: #645349; font-size: 16px; white-space: nowrap;
+    }
+    .mic.on { background: #e5ece1; color: #285b4c; }
+    .mic-dot { display: block; width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+    .conversation { display: grid; grid-template-columns: 226px 510px; gap: 16px; height: 308px; margin-top: 12px; }
+    .voice-card, .captions { border: 1px solid #ded0c0; border-radius: 20px; background: #fffbf4; min-width: 0; overflow: hidden; }
+    .voice-card { text-align: center; padding: 11px 12px; }
+    .portrait { position: relative; overflow: hidden; width: 166px; height: 166px; border-radius: 16px; margin: 0 auto; }
+    .portrait img { display: block; position: absolute; width: 498px; height: 332px; max-width: none; }
+    .signal { height: 29px; display: flex; align-items: center; justify-content: center; gap: 5px; margin-top: 9px; color: #a08a73; }
+    .signal.on { color: #346a5b; }
+    .signal.answering { color: #a14229; }
+    .signal i { display: block; width: 4px; height: var(--bar); border-radius: 4px; background: currentColor; }
+    .signal.on i { animation: pulse 900ms steps(8) infinite alternate; animation-delay: var(--delay); }
+    @keyframes pulse { from { transform: scaleY(.55); } to { transform: scaleY(1); } }
+    @media (prefers-reduced-motion: reduce) { .signal.on i { animation: none; } }
+    .voice-card h2 { font-size: 26px; margin: 1px 0 2px; }
+    .voice-card p { margin: 0; font-size: 16px; color: #68574e; line-height: 1.35; }
+    .captions { padding: 0 16px; }
+    .captions header { display: flex; align-items: center; justify-content: space-between; height: 54px; border-bottom: 1px solid #e7daca; }
+    .captions h2 { font-size: 21px; margin: 0; }
+    .captions header span { font-size: 15px; color: #68574e; }
+    .caption-list { height: 236px; padding-top: 9px; overflow: auto; overscroll-behavior: contain; }
+    .caption-list > p { padding: 5px 1px; margin: 0; color: #68574e; font-size: 21px; line-height: 1.58; }
+    .caption-list > .example { color: #332822; max-width: 390px; margin-top: 9px; }
+    .caption {
+      display: grid; grid-template-columns: 75px minmax(0, 1fr); gap: 0 12px; align-items: baseline;
+      border-bottom: 1px solid #e7daca; padding: 10px 1px 12px;
+    }
+    .caption:last-child { border: 0; }
+    .speaker { font-size: 16px; font-weight: 700; color: #71432d; }
+    .speaker.ai { color: #285b4c; }
+    .caption-text { margin: 0; font-size: 22px; line-height: 1.43; overflow-wrap: anywhere; }
+    .caption-text.partial { color: #68574e; }
+    .stopped { display: block; color: #68574e; font-size: 14px; margin-top: 3px; }
+    .controls { display: flex; align-items: center; gap: 10px; height: 60px; margin-top: 11px; }
+    .controls .hint { flex: 1; margin: 0; font-size: 16px; color: #68574e; }
+    .controls .primary-slot { width: 180px; height: 54px; }
+    .controls .secondary { width: 126px; }
+    .controls .button:disabled { opacity: .55; cursor: default; }
+    .board { width: 1662px; margin: 0; padding: 19px 18px 26px; }
+    .board > h1 { font-size: 36px; margin: 0 0 15px; }
+    .frames { display: grid; grid-template-columns: repeat(2, 800px); align-items: start; gap: 25px; }
+    .frame-title { font-size: 19px; margin: 0 0 10px; color: #68574e; }
+  </style>
+</head>
+<body>
+  <main id="app"></main>
+  <script>
+    const app = document.querySelector("#app");
+    const phases = {
+      ready:      { name: "开始前", label: "准备好了吗？", sub: "点开始，再开口。", mic: "麦克风关闭", pose: 0, hint: "点击开始后开启麦克风" },
+      connecting: { name: "连接中", label: "正在连接", sub: "连上就可以开口。", mic: "麦克风关闭", pose: 0, hint: "正在建立语音连接" },
+      listening:  { name: "正在听", label: "我在听", sub: "像平时聊天一样说。", mic: "麦克风开启", pose: 0, hint: "正在听你说话" },
+      thinking:   { name: "正在想", label: "我想一想", sub: "马上回答你。", mic: "麦克风开启", pose: 5, hint: "正在准备回答" },
+      speaking:   { name: "正在说", label: "我在回答", sub: "你开口就能打断。", mic: "麦克风开启", pose: 1, hint: "AI 老师正在说话" },
+      muted:      { name: "已静音", label: "麦克风已关闭", sub: "解除静音就能继续聊。", mic: "麦克风已静音", pose: 0, hint: "对话仍在进行" },
+      ended:      { name: "已结束", label: "对话已结束", sub: "想聊时再叫我。", mic: "麦克风关闭", pose: 4, hint: "麦克风已关闭" },
+      disconnected: { name: "连接断开", label: "连接断开了", sub: "可以重连继续这次对话。", mic: "麦克风关闭", pose: 0, hint: "已显示的字幕仍可查看" },
+    };
+    const question = "为什么月亮有时圆、有时弯？";
+    const answer = "月亮反射太阳的光。它绕着地球转，我们每天看到的亮面大小不同，有时像圆盘，有时像小船。";
+    const frameExamples = {
+      listening: [{ from: "you", text: "为什么月亮有时圆……", partial: true }],
+      thinking: [{ from: "you", text: question }],
+      speaking: [{ from: "you", text: question }, { from: "ai", text: "月亮反射太阳的光。它绕着地球转……", partial: true }],
+      muted: [{ from: "you", text: question }, { from: "ai", text: answer }],
+      ended: [{ from: "you", text: question }, { from: "ai", text: answer }],
+      disconnected: [{ from: "you", text: question }],
+    };
+    const escapeText = value => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+    const button = (label, action, style = "") => `<button class="button ${style}" type="button" data-action="${action}">${label}</button>`;
+
+    function actions(phase, hint, muted) {
+      const message = `<p class="hint">${hint}</p>`;
+      const end = button("结束对话", "end", "end primary-slot");
+      if (phase === "ready") return message + button("开始对话", "start", "start primary-slot");
+      if (phase === "ended") return message + button("再聊一次", "start", "start primary-slot");
+      if (phase === "connecting") return message + end;
+      if (phase === "disconnected") return message + button("重新连接", "reconnect", "secondary") + end;
+      const mute = button(muted ? "解除静音" : "静音", "mute", "secondary");
+      const interrupt = phase === "speaking" ? button("打断回答", "interrupt", "secondary") : "";
+      return message + mute + interrupt + end;
+    }
+
+    function scene(phase, captions, forBoard = false, muted = phase === "muted") {
+      const state = phases[phase];
+      const microphoneOn = !muted && ["listening", "thinking", "speaking"].includes(phase);
+      const speaking = phase === "speaking";
+      const signal = [5, 9, 16, 23, 13, 26, 18, 23, 11, 7, 4].map((height, i) =>
+        `<i style="--bar:${phase === "ready" || phase === "ended" || phase === "muted" ? 4 : height}px;--delay:${-i * 85}ms"></i>`
+      ).join("");
+      const rows = captions.length ? captions.map(row => `<div class="caption">
+        <span class="speaker ${row.from === "ai" ? "ai" : ""}">${row.from === "ai" ? "AI 老师" : "你"}</span>
+        <p class="caption-text ${row.partial ? "partial" : ""}">${escapeText(row.text)}${row.stopped ? '<span class="stopped">已打断</span>' : ""}</p>
+      </div>`).join("") : `<p>${phase === "ready" ? "开始后，这里会显示你和 AI 老师说的话。" :
+        phase === "ended" ? "这次还没有说话。" : "字幕会随对话更新。"}</p>${phase === "ready" ?
+        '<p class="example">试着说「为什么月亮有时圆、有时弯？」</p>' : ""}`;
+      const lastPartial = captions.at(-1)?.partial;
+      return `<article class="screen" data-phase="${phase}" aria-label="实时语音对话·${state.name}">
+        <header class="topbar">
+          <a class="button back" href="index.html?screen=ai" data-action="back">‹ AI 老师</a>
+          <h1>实时语音对话</h1>
+          <div class="mic ${microphoneOn ? "on" : ""}"><span class="mic-dot"></span>${muted && ["speaking", "thinking"].includes(phase) ? "麦克风已静音" : state.mic}</div>
+        </header>
+        <div class="conversation">
+          <section class="voice-card" aria-label="对话状态">
+            <div class="portrait"><img alt="黏土小橘" src="assets/cat.webp" style="left:${-166 * (state.pose % 3)}px;top:${-166 * Math.floor(state.pose / 3)}px"></div>
+            <div class="signal ${(microphoneOn || speaking) && !forBoard ? "on" : ""} ${speaking ? "answering" : ""}" aria-hidden="true">${signal}</div>
+            <h2>${state.label}</h2><p>${speaking && muted ? "可以点「打断回答」。" : state.sub}</p>
+          </section>
+          <section class="captions" aria-label="对话字幕">
+            <header><h2>实时字幕</h2><span>${lastPartial ? "更新中" : phase === "ended" ? "本次对话" : ""}</span></header>
+            <div class="caption-list" tabindex="0">${rows}</div>
+          </section>
+        </div>
+        <footer class="controls">${actions(phase, state.hint, muted)}</footer>
+      </article>`;
+    }
+
+    if (new URLSearchParams(location.search).has("board")) {
+      app.className = "board";
+      app.id = "voice-board";
+      app.innerHTML = '<h1>实时语音对话</h1><div class="frames">' + Object.entries(phases).map(([id, state]) =>
+        `<section><h2 class="frame-title">${state.name}</h2>${scene(id, frameExamples[id] ?? [], true)}</section>`
+      ).join("") + "</div>";
+    } else {
+      document.body.className = "demo";
+      app.className = "workbench";
+      app.innerHTML = `<div class="review-controls">
+        <label>演示状态 <select>${Object.entries(phases).map(([id, state]) =>
+          `<option value="${id}">${state.name}</option>`).join("")}</select></label>
+        <button type="button" id="sample" disabled>再演示一轮</button>
+        <a href="voice.html?board=1">看全部画板</a></div><div class="render-window"></div>`;
+      const viewport = app.querySelector(".render-window");
+      const selector = app.querySelector("select");
+      const sample = app.querySelector("#sample");
+      let phase = "ready";
+      let captions = [];
+      let timer;
+      let scheduled = false;
+      let muted = false;
+
+      function layout() {
+        const scale = Math.min(1, (window.innerWidth - 32) / 800);
+        viewport.style.width = (scale * 800) + "px";
+        viewport.style.height = (scale * 480) + "px";
+        viewport.firstElementChild.style.transform = "scale(" + scale + ")";
+      }
+      function render() {
+        const focused = viewport.contains(document.activeElement) ? document.activeElement.dataset.action : "";
+        const priorLog = viewport.querySelector(".caption-list");
+        const followLatest = !priorLog || priorLog.scrollHeight - priorLog.scrollTop - priorLog.clientHeight <= 24;
+        viewport.innerHTML = scene(phase, captions, false, muted);
+        selector.value = phase;
+        sample.disabled = phase !== "listening" || scheduled;
+        if (focused) viewport.querySelector('[data-action="' + focused + '"]')?.focus();
+        const log = viewport.querySelector(".caption-list");
+        log.scrollTop = followLatest ? log.scrollHeight : priorLog.scrollTop;
+        layout();
+      }
+      function setPhase(next) { phase = next === "listening" && muted ? "muted" : next; render(); }
+      function later(callback, delay) { timer = setTimeout(callback, delay); }
+      function cancel() { clearTimeout(timer); scheduled = false; }
+      function stopPartial() {
+        const last = captions.at(-1);
+        if (last?.partial) {
+          last.partial = false;
+          if (last.from === "ai") last.stopped = true;
+        }
+      }
+      function interrupt() { cancel(); stopPartial(); setPhase("listening"); }
+      function demoTurn() {
+        if (phase !== "listening") return;
+        scheduled = true;
+        const spoken = { from: "you", text: "为什么月亮……", partial: true };
+        captions.push(spoken);
+        render();
+        later(() => {
+          spoken.text = question;
+          spoken.partial = false;
+          setPhase("thinking");
+          later(() => {
+            const reply = { from: "ai", text: "月亮反射太阳的光。", partial: true };
+            captions.push(reply);
+            setPhase("speaking");
+            later(() => {
+              reply.text = answer;
+              reply.partial = false;
+              render();
+              later(() => { scheduled = false; setPhase("listening"); }, 2600);
+            }, 1750);
+          }, 1100);
+        }, 1100);
+      }
+      function connect(reset) {
+        cancel();
+        if (reset) { captions = []; muted = false; }
+        setPhase("connecting");
+        later(() => {
+          setPhase("listening");
+          if (reset) {
+            scheduled = true;
+            render();
+            later(demoTurn, 950);
+          }
+        }, 650);
+      }
+      viewport.addEventListener("click", event => {
+        const control = event.target.closest("[data-action]");
+        if (!control) return;
+        if (control.dataset.action === "start") connect(true);
+        if (control.dataset.action === "reconnect") connect(false);
+        if (control.dataset.action === "interrupt") interrupt();
+        if (control.dataset.action === "end") { cancel(); stopPartial(); setPhase("ended"); }
+        if (control.dataset.action === "mute") {
+          muted = !muted;
+          if (phase === "speaking" || phase === "thinking") {
+            render();
+          } else {
+            cancel();
+            stopPartial();
+            setPhase("listening");
+          }
+        }
+        if (control.dataset.action === "back") cancel();
+      });
+      selector.addEventListener("change", () => {
+        cancel();
+        muted = selector.value === "muted";
+        captions = structuredClone(frameExamples[selector.value] ?? []);
+        setPhase(selector.value);
+      });
+      sample.addEventListener("click", demoTurn);
+      window.addEventListener("resize", layout);
+      render();
+    }
+  </script>
+</body>
+</html>

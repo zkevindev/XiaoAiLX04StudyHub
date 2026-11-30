@@ -1,0 +1,8 @@
+Pinyin initial call-reading audio
+Source: https://github.com/davinfifield/mp3-chinese-pinyin-sound
+License: Unlicense (see LICENSE in this directory)
+
+The source bo1, po1, mo1, fo1, de1, te1, ne1, le1, ge1, ke1, he1,
+ji1, qi1, xi1, zhi1, chi1, shi1, ri1, zi1, ci1, si1, yi1 and wu1
+recordings are bundled as b, p, m, f, d, t, n, l, g, k, h, j, q, x,
+zh, ch, sh, r, z, c, s, y and w respectively.
